@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cooking.ai - The Smartest Cooking Platform</title>
+    <style>
+        /* ===== INTENTIONALLY BROKEN CSS ===== */
+        /* Missing semicolons, invalid properties, typos, and chaos */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* missing closing brace intentionally? no, that would break everything too hard */
+        }
+
+        body {
+            font-family: "Comic Sans MS", "Papyrus", "Wingdings", sans-serif;
+            background-color: #ff69b4;
+            /* ^ hot pink background, why not */
+            color: #00ff00;
+            /* ^ green text on pink, great contrast */
+            line-height: 1.8;
+            padding: 50px 0 0 0;
+            /* wonky padding */
+            margin: -10px;
+            /* negative margin for chaos */
+            overflow-x: hidden;
+            /* actually this works but we'll break other stuff */
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(45deg, red, yellow, green, blue, purple);
+            /* ^ rotating rainbow, why not */
+            padding: 10px 30px 10px 30px;
+            /* inconsistent padding */
+            text-align: center;
+            border: 20px dotted #000;
+            /* dotted border, nice */
+            border-radius: 0px 0px 50px 50px;
+            transform: rotate(0.5deg);
+            /* slightly tilted for discomfort */
+            box-shadow: 10px -10px 30px #ff00ff, -10px 10px 30px #00ffff;
+            /* crazy shadow */
+            margin-bottom: 40px;
+            width: 110%;
+            /* wider than viewport */
+            margin-left: -5%;
+            /* offset to match */
+            position: relative;
+            z-index: 999;
+        }
+
+        .header h1 {
+            font-size: 80px;
+            /* huge */
+            color: #ffffff;
+            text-shadow: 5px 5px 0 #ff0000, 10px 10px 0 #00ff00, 15px 15px 0 #0000ff;
+            /* triple shadow */
+            letter-spacing: 20px;
+            /* too much spacing */
+            word-break: break-all;
+            /* breaks words weirdly */
+            transform: scale(1.1) skewX(-10deg);
+            /* skewed */
+            font-weight: 100;
+            /* thin but huge, weird */
+        }
+
+        .header p {
+            font-size: 9px;
+            /* tiny */
+            color: #000;
+            background-color: #fff;
+            display: inline-block;
+            padding: 30px 5px;
+            /* weird padding */
+            border: 1px solid transparent;
+            /* invisible border */
+            border-radius: 100px 0 100px 0;
+            /* odd shape */
+            transform: rotate(180deg);
+            /* upside down! */
+            margin-top: -40px;
+            /* overlaps */
+        }
+
+        /* ===== NAV ===== */
+        .nav {
+            background: #8a2be2;
+            /* purple */
+            padding: 5px 0;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            /* weird alignment */
+            gap: 0px;
+            /* no gap */
+            border-bottom: 10px solid #ff00ff;
+            border-top: 10px dashed #00ff00;
+            margin: 0 10px;
+            /* offset */
+        }
+
+        .nav a {
+            color: #fff;
+            text-decoration: underline overline;
+            /* both underline and overline */
+            font-size: 28px;
+            padding: 2px 40px;
+            /* uneven */
+            background: #ff4500;
+            /* orange bg on links */
+            border-radius: 0;
+            display: inline-block;
+            transform: rotate(2deg) scale(0.9);
+            margin: -5px;
+            /* overlap */
+            font-family: "Wingdings", serif;
+            /* wingdings font for links! */
+            letter-spacing: 10px;
+        }
+
+        .nav a:nth-child(odd) {
+            background: #00bfff;
+            transform: rotate(-2deg) scale(1.1);
+            color: #000;
+        }
+
+        .nav a:hover {
+            /* this won't work because of JS interference later */
+            background: #ff0000;
+            color: #fff;
+            transform: rotate(180deg);
+            transition: all 10s;
+            /* super slow transition */
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+            /* 6 columns, too many */
+            grid-template-rows: auto auto auto;
+            gap: 0px;
+            /* no gap */
+            padding: 0px;
+            margin: 0 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #000;
+        }
+
+        .card {
+            background: #fff;
+            border: 5px solid #ff0000;
+            border-radius: 0px 30px 0px 30px;
+            /* asymmetric */
+            padding: 10px 5px 10px 5px;
+            margin: 2px;
+            box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
+            /* inner shadow */
+            transform: rotate(0deg);
+            transition: transform 0.01s;
+            /* too fast */
+            overflow: hidden;
+            width: 100%;
+            height: auto;
+            min-height: 300px;
+            grid-column: span 2;
+            /* spans 2 columns */
+        }
+
+        /* Cards will overlap and misalign */
+        .card:nth-child(2) {
+            grid-column: span 3;
+            background: #ffff00;
+            border-color: #00ff00;
+            transform: rotate(1.5deg);
+            margin-top: -50px;
+            /* overlap */
+        }
+
+        .card:nth-child(3) {
+            grid-column: span 1;
+            background: #ff00ff;
+            border-color: #0000ff;
+            transform: rotate(-2deg);
+            margin-left: 30px;
+            /* misaligned */
+            min-height: 500px;
+        }
+
+        .card:nth-child(4) {
+            grid-column: span 4;
+            background: #00ffff;
+            border-color: #ff00ff;
+            transform: rotate(3deg) scale(0.8);
+            margin-top: -80px;
+            /* more overlap */
+        }
+
+        .card:nth-child(5) {
+            grid-column: span 2;
+            background: #ff0000;
+            border-color: #ffff00;
+            transform: rotate(-1.5deg) scale(1.2);
+            margin-left: -20px;
+            /* offset */
+            opacity: 0.7;
+            /* slightly transparent */
+        }
+
+        .card:nth-child(6) {
+            grid-column: span 3;
+            background: #0000ff;
+            border-color: #ff0000;
+            transform: rotate(0.5deg);
+            color: #fff;
+            margin-top: 30px;
+            /* offset */
+        }
+
+        .card img {
+            width: 120%;
+            /* too wide */
+            height: 150px;
+            /* fixed height, will stretch */
+            object-fit: cover;
+            /* actually works but we'll break it with CSS later */
+            border: 10px double #ff00ff;
+            border-radius: 50% 0 50% 0;
+            display: block;
+            margin: 0 auto;
+            filter: blur(3px) brightness(200%) contrast(500%);
+            /* terrible filter */
+            transform: rotate(90deg);
+            /* rotated image */
+        }
+
+        .card img:nth-child(even) {
+            filter: hue-rotate(180deg) saturate(1000%);
+            transform: rotate(-90deg) scale(1.5);
+        }
+
+        .card h3 {
+            font-size: 5px;
+            /* tiny */
+            color: #ff00ff;
+            background: #000;
+            display: inline;
+            padding: 20px 0;
+            /* weird */
+            border-bottom: 100px solid red;
+            /* huge border */
+            text-transform: uppercase;
+            letter-spacing: -5px;
+            /* overlapping letters */
+        }
+
+        .card p {
+            font-size: 40px;
+            /* huge text for paragraphs */
+            color: #008000;
+            line-height: 0.5;
+            /* squished lines */
+            word-spacing: 50px;
+            /* too much space */
+            background: rgba(255, 0, 0, 0.2);
+            padding: 0 100px;
+            /* weird padding */
+            margin: -10px;
+            /* negative */
+        }
+
+        /* ===== FORM ===== */
+        .form-section {
+            background: #ffa500;
+            padding: 100px 0;
+            /* huge */
+            margin: 50px -20px;
+            /* negative margin */
+            border: 3px solid #000;
+            transform: skewX(5deg);
+            /* skewed */
+            width: 110%;
+            /* wider */
+        }
+
+        .form-section form {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 50px;
+            /* huge gap */
+            padding: 0 200px;
+            /* too much */
+            transform: skewX(-5deg);
+            /* un-skew */
+        }
+
+        .form-section label {
+            font-size: 100px;
+            /* enormous labels */
+            color: #0000ff;
+            display: block;
+            text-align: right;
+            /* right aligned labels */
+            margin-top: -80px;
+            /* overlaps */
+        }
+
+        .form-section input,
+        .form-section textarea,
+        .form-section select {
+            width: 50%;
+            /* half width */
+            padding: 50px 5px;
+            /* huge padding */
+            font-size: 60px;
+            /* huge text */
+            border: 20px solid #ff00ff;
+            border-radius: 0;
+            background: #00ff00;
+            color: #ff0000;
+            transform: rotate(10deg);
+            /* rotated inputs */
+            margin: 0 auto;
+            display: block;
+        }
+
+        .form-section input:focus {
+            /* this won't work well */
+            transform: rotate(180deg) scale(0.1);
+            background: #000;
+            color: #fff;
+        }
+
+        .form-section button {
+            background: #ff0000;
+            color: #ffff00;
+            font-size: 200px;
+            /* insane */
+            padding: 20px 200px;
+            border: 50px dotted #0000ff;
+            border-radius: 1000px;
+            cursor: pointer;
+            /* cursor works but click will fail in JS */
+            transform: rotate(-15deg);
+            margin: 0 auto;
+            width: 80%;
+            box-shadow: 0 0 0 20px #ff00ff, 0 0 0 40px #00ffff;
+            /* multi shadow */
+            font-family: "Papyrus", cursive;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #000;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+            font-size: 6px;
+            /* tiny */
+            margin-top: 100px;
+            border-top: 50px solid #ff00ff;
+            border-bottom: 50px solid #00ff00;
+            transform: rotate(-1deg);
+            width: 120%;
+            margin-left: -10%;
+            font-family: "Wingdings", "Comic Sans MS", cursive;
+            letter-spacing: 30px;
+            /* too spaced */
+            word-break: break-all;
+        }
+
+        .footer a {
+            color: #ff00ff;
+            text-decoration: blink;
+            /* blink doesn't exist but we try */
+            font-size: 30px;
+            display: inline-block;
+            transform: scaleX(-1);
+            /* mirrored text */
+        }
+
+        /* ===== RANDOM BROKEN STUFF ===== */
+        .broken {
+            display: non;
+            /* invalid display */
+            position: fixed;
+            top: -100px;
+            left: -100px;
+            width: 1000%;
+            height: 1000%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI1MCIgZmlsbD0icmVkIiAvPjwvc3ZnPg==');
+            /* actually a red circle but we'll break it */
+            opacity: 0.01;
+            z-index: -999;
+            pointer-events: none;
+            transform: rotate(999deg);
+            filter: blur(100px);
+        }
+
+        /* ===== RESPONSIVE BREAKAGE ===== */
+        @media (max-width: 768px) {
+            .container {
+                display: block;
+                /* block instead of grid */
+                transform: rotate(2deg);
+            }
+            .card {
+                transform: rotate(5deg) !important;
+                margin: 50px 0 !important;
+                width: 200% !important;
+                margin-left: -50% !important;
+            }
+            .header h1 {
+                font-size: 200px;
+                /* even bigger on mobile */
+                letter-spacing: 50px;
+            }
+            .form-section input {
+                transform: rotate(-5deg) scale(2);
+                width: 200%;
+                margin-left: -50%;
+            }
+        }
+
+        /* ===== KEYFRAMES THAT CAUSE SEIZURE ===== */
+        @keyframes wobble {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+            25% {
+                transform: rotate(90deg) scale(1.5);
+            }
+            50% {
+                transform: rotate(180deg) scale(0.5);
+            }
+            75% {
+                transform: rotate(270deg) scale(1.5);
+            }
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        .card:nth-child(7) {
+            animation: wobble 0.01s infinite;
+            /* super fast wobble */
+            background: #ff00ff;
+            border-color: #00ff00;
+        }
+
+        /* ===== MISSING CLOSING BRACE INTENTIONALLY? ===== */
+        /* Actually let's not break the whole page, but we'll add invalid stuff */
+
+        .invalid-css {
+            color: red;
+            font-size: something;
+            /* invalid value */
+            display: block;
+            position: relative;
+            top: auto;
+            left: none;
+            /* invalid */
+            float: center;
+            /* invalid */
+            clear: both;
+            background: url('nonexistent.jpg');
+            /* 404 image */
+            border: 1px solid #000;
+            /* actually valid but we'll add more junk */
+        }
+
+        /* ===== OVERLY SPECIFIC AND BROKEN ===== */
+        body .container .card .inner .content .text .paragraph span a:hover:focus:active::before {
+            /* way too specific, won't match anything */
+            content: "💀";
+            color: #ff00ff;
+            transform: rotate(999deg);
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 99999;
+            font-size: 999px;
+            text-align: center;
+            padding-top: 50%;
+        }
+
+        /* Floats that break layout */
+        .float-left {
+            float: left;
+            width: 200%;
+            /* too wide */
+            margin: -20px;
+            /* negative */
+        }
+        .float-right {
+            float: right;
+            width: 200%;
+            margin: -20px;
+            clear: none;
+        }
+        .clearfix {
+            clear: both;
+            display: inline;
+            /* invalid for clearfix */
+            content: "";
+        }
+
+        /* Broken pseudo-elements */
+        .card::before {
+            content: "🔪";
+            font-size: 500px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            color: #ff0000;
+            opacity: 0.1;
+            z-index: -1;
+            transform: rotate(45deg) scale(3);
+        }
+
+        .card::after {
+            content: "🍳";
+            font-size: 600px;
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            color: #00ff00;
+            opacity: 0.05;
+            transform: rotate(-45deg) scale(4);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+        <h1>🍳 cooking.ai 🍳</h1>
+        <p>⚡ The Smartest ⚡ Cooking Platform ⚡ Ever ⚡ Created ⚡ By ⚡ AI ⚡</p>
+    </div>
+
+    <!-- ===== NAV ===== -->
+    <div class="nav">
+        <a href="#">🏠 Home</a>
+        <a href="#">📖 Recipes</a>
+        <a href="#">👨‍🍳 Chefs</a>
+        <a href="#">📞 Contact</a>
+        <a href="#">🛒 Shop</a>
+        <a href="#">📝 Blog</a>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="container">
+
+        <!-- Card 1 -->
+        <div class="card">
+            <h3>🍝 Spaghetti Carbonara</h3>
+            <img src="https://via.placeholder.com/400x300/ff0000/ffffff?text=SPAGHETTI" alt="spaghetti">
+            <p>This is the most amazing spaghetti carbonara you'll ever not be able to make because the instructions are broken. Just add pasta and hope for the best. Maybe some eggs. Who knows.</p>
+            <button onclick="brokenFunction()" style="font-size: 80px; padding: 20px; background: #ff00ff; color: #000; border: 10px dotted red; transform: rotate(10deg;">Cook Now!</button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+            <h3>🍕 Pizza Margherita</h3>
+            <img src="https://via.placeholder.com/400x300/00ff00/000000?text=PIZZA" alt="pizza">
+            <p>Pizza. Tomato. Cheese. Basil. That's it. But we'll make it confusing with a 500-step process that doesn't make sense. Also the oven temperature is in Kelvin.</p>
+            <button onclick="brokenFunction()" style="font-size: 30px; padding: 5px 100px; background: #000; color: #ff00ff; border: 30px solid yellow; transform: skewX(20deg);">🍕 Make Pizza</button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+            <h3>🍣 Sushi Roll</h3>
+            <img src="https://via.placeholder.com/400x300/0000ff/ffffff?text=SUSHI" alt="sushi">
+            <p>Raw fish. Rice. Seaweed. Roll it. But we forgot to tell you which way to roll it. Also we lost the instructions for the rice. Good luck!</p>
+            <button onclick="brokenFunction()" style="font-size: 100px; padding: 0 10px; background: red; color: blue; border: 1px solid black; transform: rotate(-30deg);">🍣 Roll</button>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+            <h3>🥩 Steak Diane</h3>
+            <img src="https://via.placeholder.com/400x300/ffff00/000000?text=STEAK" alt="steak">
+            <p>A classic steak Diane with a creamy mushroom sauce. But we accidentally swapped the salt and sugar quantities. Also the pan is on fire. Literally.</p>
+            <button onclick="brokenFunction()" style="font-size: 20px; padding: 50px; background: #ff00ff; color: #00ff00; border: 50px groove blue; transform: rotate(45deg);">🔥 Cook Steak</button>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card">
+            <h3>🥗 Caesar Salad</h3>
+            <img src="https://via.placeholder.com/400x300/ff00ff/ffffff?text=SALAD" alt="salad">
+            <p>Lettuce, croutons, parmesan, dressing. We lost the dressing recipe. Just use mayonnaise. Or ketchup. Whatever you have.</p>
+            <button onclick="brokenFunction()" style="font-size: 60px; padding: 10px 200px; background: #00ff00; color: #ff0000; border: 100px dotted #000; transform: scale(0.5) rotate(10deg);">🥗 Make Salad</button>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card">
+            <h3>🍰 Chocolate Cake</h3>
+            <img src="https://via.placeholder.com/400x300/ff0000/ffff00?text=CAKE" alt="cake">
+            <p>Chocolate. Flour. Eggs. Sugar. Butter. We forgot the baking powder. Also the oven is set to "broil" instead of "bake". It'll be fine.</p>
+            <button onclick="brokenFunction()" style="font-size: 150px; padding: 5px; background: #0000ff; color: #ffff00; border: 3px solid red; border-radius: 0; transform: rotate(-180deg);">🎂 Bake Cake</button>
+        </div>
+
+        <!-- Card 7 - Wobble card -->
+        <div class="card">
+            <h3>🌮 Taco Tuesday</h3>
+            <img src="https://via.placeholder.com/400x300/00ffff/000000?text=TACO" alt="taco">
+            <p>It's always Tuesday somewhere. Tacos are life. But we put the filling on the outside and the shell on the inside. It's avant-garde.</p>
+            <button onclick="brokenFunction()" style="font-size: 1px; padding: 100px; background: #ff0000; color: #000; border: 1px solid #fff; transform: rotate(999deg);">🌮 Taco</button>
+        </div>
+
+        <!-- Card 8 - Extra broken -->
+        <div class="card" style="background: #000; color: #fff; border-color: #ff00ff; transform: rotate(10deg) scale(0.9); margin-top: -100px;">
+            <h3 style="font-size: 100px; color: #ff00ff; background: transparent; border: none;">🍜 Ramen</h3>
+            <img src="https://via.placeholder.com/400x300/ff00ff/000000?text=RAMEN" alt="ramen" style="filter: grayscale(100%) blur(10px); transform: rotate(270deg) scale(2); width: 200%; margin-left: -50%;">
+            <p style="font-size: 10px; color: #ff00ff; line-height: 3; word-spacing: 100px;">Noodles in broth with toppings. But the broth is just water. And the noodles are spaghetti. And the toppings are gummy bears.</p>
+            <button onclick="brokenFunction()" style="font-size: 200px; padding: 20px; background: #ff00ff; color: #000; border: 50px ridge #00ff00; transform: rotate(15deg) scale(0.5);">🍜</button>
+        </div>
+
+    </div>
+
+    <!-- ===== FORM SECTION ===== -->
+    <div class="form-section">
+        <form id="brokenForm" onsubmit="return false;">
+            <label for="recipeName">📝 Recipe Name (required, maybe)</label>
+            <input type="text" id="recipeName" placeholder="Enter recipe name... or don't, we don't care" required>
+
+            <label for="ingredients">🥄 Ingredients (separated by commas, or not, whatever)</label>
+            <textarea id="ingredients" rows="3" placeholder="Just list stuff... or don't... we'll figure it out"></textarea>
+
+            <label for="difficulty">🔥 Difficulty (1-10, but 10 is the easiest, obviously)</label>
+            <select id="difficulty">
+                <option value="1">1 - Super Hard</option>
+                <option value="2">2 - Hard</option>
+                <option value="3">3 - Medium Hard</option>
+                <option value="4">4 - Medium</option>
+                <option value="5">5 - Medium Easy</option>
+                <option value="6">6 - Easy</option>
+                <option value="7">7 - Super Easy</option>
+                <option value="8">8 - Just Add Water</option>
+                <option value="9">9 - Microwave Only</option>
+                <option value="10">10 - Already Cooked</option>
+            </select>
+
+            <label for="cookingTime">⏱️ Cooking Time (in minutes, but we'll interpret it as hours)</label>
+            <input type="number" id="cookingTime" placeholder="Enter a number... or a word... we accept both">
+
+            <label for="chefName">👨‍🍳 Your Name (we'll probably misspell it)</label>
+            <input type="text" id="chefName" placeholder="Your name here... or don't">
+
+            <button type="submit" id="submitBtn">🚀 SUBMIT RECIPE (maybe it works, maybe not)</button>
+        </form>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+        <p>© 2026 cooking.ai - All Rights Reserved (not really, we don't even know what that means)</p>
+        <p>Made with 💩 in a basement somewhere</p>
+        <a href="#">Privacy Policy (doesn't exist)</a> | <a href="#">Terms of Service (also doesn't exist)</a> | <a href="#">Cookies (we ate them all)</a>
+        <p style="font-size: 100px; color: #ff00ff; transform: rotate(180deg);">🍪 🍪 🍪</p>
+    </div>
+
+    <!-- ===== BROKEN JAVASCRIPT ===== -->
+    <script>
+        // ===== INTENTIONALLY BROKEN JS =====
+
+        // Undefined variable
+        console.log(undefinedVariable);
+
+        // Function with syntax error (missing closing brace)
+        function brokenFunction() {
+            alert("🔪 Cooking... or not... something broke!");
+            // Missing closing brace intentionally - this will cause a syntax error
+            // Actually we'll close it but add other errors
+
+            // Reference error - calling undefined function
+            nonExistentFunction();
+
+            // Type error - calling method on null
+            var nullVar = null;
+            nullVar.doSomething();
+
+            // Infinite loop (commented out so it doesn't actually hang)
+            // while (true) { console.log("looping forever"); }
+
+            // Broken DOM manipulation
+            document.getElementById('nonExistentId').innerHTML = "something";
+
+            // Array with undefined access
+            var arr = [];
+            console.log(arr[999].toString());
+
+            // NaN operations
+            var x = "hello" - 5;
+            console.log(x + 10);
+
+            // Calling a string as a function
+            var str = "hello";
+            // str(); // uncomment to break
+
+            // Broken promise
+            Promise.reject("Something went wrong").then(() => {
+                console.log("This won't run");
+            });
+
+            // setTimeout with string (eval)
+            setTimeout("alert('This is dangerous and won't work right')", 1000);
+
+            // Trying to access a property of undefined
+            var obj = undefined;
+            console.log(obj.property);
+
+            // Event listener that breaks
+            document.getElementById('submitBtn').addEventListener('click', function() {
+                // This will cause an error because the function is broken
+                var formData = new FormData(document.getElementById('brokenForm'));
+                // Actually FormData works but we'll break it
+                var data = {};
+                for (var [key, value] of formData.entries()) {
+                    data[key] = value;
+                }
+                // Then we try to stringify a circular reference
+                var circular = {};
+                circular.self = circular;
+                JSON.stringify(circular);
+            });
+
+            // Break the DOM
+            var allCards = document.querySelectorAll('.card');
+            for (var i = 0; i < allCards.length; i++) {
+                allCards[i].style.transform = 'rotate(' + (i * 45) + 'deg)';
+                allCards[i].style.backgroundColor = '#' + Math.floor(Math.random() * 16777215).toString(16);
+            }
+
+            // This will throw an error
+            document.querySelector('.non-existent').click();
+
+            // Wrong type coercion
+            var num = "42";
+            var result = num + 10;
+            console.log(result); // "4210" - not an error but unexpected
+
+            // Broken fetch
+            fetch('https://api.cooking.ai/recipes')
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                })
+                .catch(error => {
+                    // This will trigger because the domain doesn't exist
+                    console.log("API is broken, obviously");
+                });
+
+            // Try to modify a const
+            const PI = 3.14;
+            PI = 3.14159; // This will throw in strict mode
+
+            // Use let before declaration
+            console.log(undeclaredLet); // ReferenceError
+
+            // Break the form submission
+            document.getElementById('brokenForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // This will throw an error
+                var formData = this;
+                formData.submit(); // This will cause an error
+            });
+
+            // Misuse of this
+            var obj2 = {
+                name: "test",
+                method: function() {
+                    setTimeout(function() {
+                        console.log(this.name); // 'this' is window, not obj2
+                    }, 100);
+                }
+            };
+            obj2.method();
+
+            // Adding a property to a number
+            var num2 = 5;
+            num2.property = "hello"; // This won't throw but is weird
+            console.log(num2.property); // undefined
+
+            // Broken regex
+            var regex = /[/;
+            // SyntaxError: Invalid regular expression
+
+            // Using with (bad practice)
+            with (document) {
+                write("This is bad practice and might break");
+            }
+
+            // Trying to use an undeclared variable in strict mode
+            'use strict';
+            undeclared = 5; // ReferenceError
+
+            // Infinite recursion (commented out)
+            // function recurse() { recurse(); }
+            // recurse();
+
+            // Broken class
+            class BrokenClass {
+                constructor() {
+                    this.value = 10;
+                }
+                method() {
+                    // Missing return
+                }
+            }
+            var instance = new BrokenClass();
+            console.log(instance.method()); // undefined
+
+            // Prototype pollution attempt
+            Object.prototype.polluted = 'hacked';
+            console.log({}.polluted); // 'hacked' - not exactly an error but security issue
+
+            console.log("🔥 cooking.ai is running... with bugs! 🔥");
+        }
+
+        // ===== CALL BROKEN FUNCTION ON LOAD =====
+        window.onload = function() {
+            // This will throw multiple errors
+            brokenFunction();
+
+            // Another error - accessing DOM before ready
+            document.querySelector('.header').style.transform = 'rotate(180deg)';
+
+            // Try to use a variable that doesn't exist
+            var x = y + 10;
+
+            // Broken interval
+            setInterval(function() {
+                // This will cause a type error
+                document.querySelectorAll('.card').forEach(function(card) {
+                    card.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+                    // Randomly change colors
+                    card.style.backgroundColor = '#' + Math.floor(Math.random() * 16777215).toString(16);
+                    // This will sometimes fail because toString(16) can be short
+                });
+            }, 100); // Fast interval that will cause performance issues
+
+            // Another broken interval
+            setInterval(function() {
+                var elements = document.getElementsByClassName('card');
+                for (var i = 0; i <= elements.length; i++) { // Off by one error
+                    elements[i].style.borderWidth = (i * 10) + 'px';
+                }
+            }, 50);
+
+            // Try to access a property of a null element
+            document.getElementById('does-not-exist').innerText = 'Hello';
+
+            // Broken localStorage
+            localStorage.setItem('key', { value: 'object' }); // Stores [object Object]
+            var stored = localStorage.getItem('key');
+            console.log(stored.value); // undefined
+
+            // Broken JSON parse
+            try {
+                JSON.parse('{invalid json}');
+            } catch (e) {
+                // This will throw but we catch it
+                console.log('JSON parse error');
+            }
+
+            // Re-throw an error
+            try {
+                throw new Error('Something went wrong in cooking.ai');
+            } catch (e) {
+                throw e; // Re-throw
+            }
+
+            // This line won't execute due to the throw above
+            console.log('This will not log');
+        };
+
+        // ===== SECOND WINDOW ONLOAD - OVERWRITES THE FIRST =====
+        window.onload = function() {
+            // This overrides the first onload, causing the first one to not run fully
+            console.log("Second onload - the first one is overwritten!");
+            // But we call the first one manually? No, it's gone.
+        };
+
+        // ===== SYNTAX ERROR - MISSING CLOSING BRACE =====
+        // This will cause a syntax error and the script will stop
+        // function missingBrace() {
+        //     console.log("I'm missing a closing brace");
+        // } // Actually we'll close it but add something else
+
+        // ===== ADD A BROKEN EVENT LISTENER =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // This will throw because the element doesn't exist
+            document.getElementById('broken').addEventListener('click', function() {
+                alert('Broken!');
+            });
+
+            // Try to add a listener to a non-existent element
+            var el = document.querySelector('.non-existent-class');
+            el.addEventListener('click', function() {});
+        });
+
+        // ===== EXPLICITLY THROW AN ERROR =====
+        throw new Error("💥 cooking.ai has crashed! 💥");
+
+        // ===== THIS CODE WILL NEVER EXECUTE =====
+        console.log("This will never be logged because of the throw above.");
+
+        // ===== UNCLOSED STRING =====
+        // var unclosed = "This string is not closed;
+        // This would cause a syntax error but it's commented out
+
+        // ===== USING eval BADLY =====
+        eval("var x = 10; var y = 20; console.log(x + y);"); // This works but is bad practice
+
+        // ===== eval with user input (security issue) =====
+        var userInput = "alert('hacked!')";
+        // eval(userInput); // Uncomment for security issue
+
+        // ===== BROKEN CONSOLE =====
+        console.log = function() {
+            // Override console.log to do nothing
+        };
+        console.log("This won't show up");
+
+        // ===== BROKEN ALERT =====
+        window.alert = function() {
+            // Override alert to do nothing
+        };
+        alert("This won't show up");
+
+        // ===== ERROR IN SETTIMEOUT =====
+        setTimeout(function() {
+            // This will throw an error
+            var el = document.querySelector('.card');
+            el.innerHTML = undefinedVariable;
+        }, 500);
+
+        // ===== PROMISE CHAINING BREAKAGE =====
+        Promise.resolve()
+            .then(function() {
+                throw new Error('Promise error');
+            })
+            .then(function() {
+                console.log('This won't run');
+            })
+            .catch(function() {
+                console.log('Caught error');
+                // But then we throw again
+                throw new Error('Another error');
+            })
+            .then(function() {
+                console.log('This also won't run');
+            });
+
+        // ===== ASYNC/AWAIT BREAKAGE =====
+        async function brokenAsync() {
+            var data = await fetch('https://api.cooking.ai/recipes');
+            var json = await data.json();
+            console.log(json);
+            // This will throw because the domain doesn't exist
+        }
+        brokenAsync();
+
+        // ===== GENERATOR BREAKAGE =====
+        function* brokenGenerator() {
+            yield 1;
+            yield 2;
+            // Missing return
+        }
+        var gen = brokenGenerator();
+        console.log(gen.next().value);
+        console.log(gen.next().value);
+        console.log(gen.next().value); // undefined
+
+        // ===== SYMBOL BREAKAGE =====
+        var sym = Symbol('test');
+        var obj3 = {};
+        obj3[sym] = 'value';
+        console.log(obj3[sym]); // works
+        // But then we try to use it as a string
+        console.log(sym + 'hello'); // TypeError
+
+        // ===== INTENTIONAL MEMORY LEAK =====
+        var leakArray = [];
+        setInterval(function() {
+            leakArray.push(new Array(1000000).join('x'));
+            console.log('Memory leak in progress...');
+        }, 100);
+
+        // ===== FINAL BREAKAGE =====
+        // This will throw a ReferenceError
+        console.log(finallyUndefinedVariable);
+
+        // The page will still render but with many errors in console.
+        // The user experience will be terrible, which is the goal!
+    </script>
+
+</body>
+</html>
